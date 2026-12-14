@@ -91,7 +91,8 @@ async function deploy(name) {
 // records from m = 1, 5, 10, 50 and 200 devices, as the MLAV-IBS device sweep does
 const SWEEP = process.argv.includes('--sweep')
 let M = 10
-const M_REG = SWEEP ? 200 : M
+const MREG_ARG = process.argv.indexOf('--mreg')
+const M_REG = MREG_ARG > 0 ? parseInt(process.argv[MREG_ARG + 1]) : (SWEEP ? 200 : M)
 // every record gets a strictly increasing timestamp: the verifiers reject a record whose timestamp is
 // not above its device's last accepted one (replay protection)
 let TS = 1_700_000_000n
@@ -347,6 +348,41 @@ if (process.argv.includes('--roots')) {
     S.c = perRecord
   }
   fs.writeFileSync(`${OUT}/roots_scaling.csv`, csv(results.roots.scaling))
+}
+const VALIDATE_ARG = process.argv.indexOf('--validate')
+if (VALIDATE_ARG > 0) {
+  // measure the settings listed in a JSON file: [{scheme, mode: 'per-record'|'roots', m, n|k}]
+  const points = JSON.parse(fs.readFileSync(process.argv[VALIDATE_ARG + 1], 'utf8'))
+  results.validation = []
+  const rootContract = {}
+  for (const p of points) {
+    const S = schemes[p.scheme]
+    let r, data
+    if (p.mode === 'per-record') {
+      M = p.m
+      data = S.batch(p.n)
+      r = await send(S.c.addr, data)
+      M = 10
+    } else {
+      if (!rootContract[p.scheme]) {
+        const perRecord = S.c
+        S.c = await deploy({ K1: 'K1RootVerifier', R1: 'R1RootVerifier', BLS: 'BLSRootVerifier' }[p.scheme])
+        for (let j = 0; j < M_REG; j++) {
+          const args = p.scheme === 'K1' ? [S.devs[j].addr] : p.scheme === 'R1' ? [j, S.devs[j].qx, S.devs[j].qy] : [j, words(S.devs[j].pkh, 8)]
+          if (!(await send(S.c.addr, hexToBytes(S.c.iface.encodeFunctionData('registerDevice', args)))).ok) throw new Error('root registration failed')
+        }
+        rootContract[p.scheme] = S.c; S.c = perRecord
+      }
+      const perRecord = S.c; S.c = rootContract[p.scheme]
+      data = S.roots(p.m, p.k)
+      r = await send(S.c.addr, data)
+      S.c = perRecord
+    }
+    const records = p.mode === 'per-record' ? p.n : p.m * p.k
+    results.validation.push({ ...p, total_gas: r.ok ? r.gas : null, calldata: data.length, ok: r.ok })
+    console.log(`validate ${p.scheme} ${p.mode} m=${p.m} ${p.mode === 'per-record' ? 'n=' + p.n : 'k=' + p.k}  ${r.ok ? r.gas.toLocaleString('en-US') + ' gas, ' + Math.round(r.gas / records) + '/record' : 'FAILED ' + (r.err || '')}`)
+  }
+  fs.writeFileSync(`${OUT}/validation.json`, JSON.stringify(results.validation, null, 2))
 }
 if (SWEEP) {
   results.device_sweep = []

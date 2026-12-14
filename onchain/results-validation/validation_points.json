@@ -1,0 +1,20 @@
+[
+ {"scheme":"K1","mode":"per-record","m":50,"n":50},
+ {"scheme":"K1","mode":"per-record","m":100,"n":100},
+ {"scheme":"K1","mode":"per-record","m":30,"n":300},
+ {"scheme":"K1","mode":"per-record","m":500,"n":500},
+ {"scheme":"R1","mode":"per-record","m":50,"n":300},
+ {"scheme":"R1","mode":"per-record","m":100,"n":500},
+ {"scheme":"BLS","mode":"per-record","m":30,"n":300},
+ {"scheme":"BLS","mode":"per-record","m":100,"n":400},
+ {"scheme":"K1","mode":"roots","m":50,"k":12},
+ {"scheme":"K1","mode":"roots","m":200,"k":12},
+ {"scheme":"K1","mode":"roots","m":13,"k":288},
+ {"scheme":"K1","mode":"roots","m":30,"k":50},
+ {"scheme":"K1","mode":"roots","m":3,"k":1300},
+ {"scheme":"R1","mode":"roots","m":50,"k":12},
+ {"scheme":"R1","mode":"roots","m":13,"k":288},
+ {"scheme":"BLS","mode":"roots","m":50,"k":12},
+ {"scheme":"BLS","mode":"roots","m":13,"k":288},
+ {"scheme":"BLS","mode":"roots","m":100,"k":5}
+]

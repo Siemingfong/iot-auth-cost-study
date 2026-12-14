@@ -1,0 +1,9 @@
+m=  10  latency 5 min | best: K1 per-record              17785 gas/rec (1 tx, n=10, m=10) | K1 per-record  17785 | saving  0.0%
+m=  10  latency 1 h   | best: K1 per-record               9128 gas/rec (1 tx, n=120, m=10) | K1 per-record   9128 | saving  0.0%
+m=  10  latency 24 h  | best: K1 per-record               8439 gas/rec (5 tx, n=576, m=2) | K1 per-record   8439 | saving  0.0%
+m= 100  latency 5 min | best: K1 per-record              13606 gas/rec (1 tx, n=100, m=100) | K1 per-record  13606 | saving  0.0%
+m= 100  latency 1 h   | best: K1 per-record               8865 gas/rec (3 tx, n=400, m=34) | K1 per-record   8865 | saving  0.0%
+m= 100  latency 24 h  | best: K1 per-record               8439 gas/rec (50 tx, n=576, m=2) | K1 per-record   8439 | saving  0.0%
+m=1000  latency 5 min | best: K1 per-record              13234 gas/rec (2 tx, n=500, m=500) | K1 per-record  13234 | saving  0.0%
+m=1000  latency 1 h   | best: K1 per-record               8834 gas/rec (21 tx, n=572, m=48) | K1 per-record   8834 | saving  0.0%
+m=1000  latency 24 h  | best: K1 per-record               8446 gas/rec (494 tx, n=583, m=3) | K1 per-record   8446 | saving  0.0%

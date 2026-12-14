@@ -168,3 +168,9 @@ is identical). Run `node baselines_bench.mjs --roots` to measure them; the resul
 1,000 records per device are in `onchain/results-roots/` (EthereumJS, and revm through anvil for up to 100 records
 per device). Invalid signatures, tampered record hashes, resubmitted roots and roots signed for another chain are
 rejected on both.
+
+## Cost model and planner (release v1.6)
+Release v1.6 adds a standards-aware cost model and planner (`model/`) and the measurements that validate it at 18
+settings not used for fitting (`onchain/results-validation/`). `onchain/baselines_bench.mjs` gains `--validate <file>`
+(measure listed settings and record calldata tokens) and `--mreg <n>` (number of registered devices), and
+`onchain/live_backend.mjs` polls receipts every 0.2 s. The contracts are unchanged from v1.5.

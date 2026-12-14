@@ -1,0 +1,200 @@
+[
+ {
+  "scheme": "K1",
+  "mode": "per-record",
+  "m": 50,
+  "n": 50,
+  "total_gas": 703637,
+  "calldata": 11268,
+  "zero_bytes": 3644,
+  "tokens": 34140,
+  "ok": true
+ },
+ {
+  "scheme": "K1",
+  "mode": "per-record",
+  "m": 100,
+  "n": 100,
+  "total_gas": 1360820,
+  "calldata": 22468,
+  "zero_bytes": 7211,
+  "tokens": 68239,
+  "ok": true
+ },
+ {
+  "scheme": "K1",
+  "mode": "per-record",
+  "m": 30,
+  "n": 300,
+  "total_gas": 2693025,
+  "calldata": 67268,
+  "zero_bytes": 21549,
+  "tokens": 204425,
+  "ok": true
+ },
+ {
+  "scheme": "K1",
+  "mode": "per-record",
+  "m": 500,
+  "n": 500,
+  "total_gas": 6616658,
+  "calldata": 112068,
+  "zero_bytes": 35848,
+  "tokens": 340728,
+  "ok": true
+ },
+ {
+  "scheme": "R1",
+  "mode": "per-record",
+  "m": 50,
+  "n": 300,
+  "total_gas": 4528763,
+  "calldata": 72132,
+  "zero_bytes": 23182,
+  "tokens": 218982,
+  "ok": true
+ },
+ {
+  "scheme": "R1",
+  "mode": "per-record",
+  "m": 100,
+  "n": 500,
+  "total_gas": 7660819,
+  "calldata": 121732,
+  "zero_bytes": 39054,
+  "tokens": 369766,
+  "ok": true
+ },
+ {
+  "scheme": "BLS",
+  "mode": "per-record",
+  "m": 30,
+  "n": 300,
+  "total_gas": 8922586,
+  "calldata": 56900,
+  "zero_bytes": 24429,
+  "tokens": 154313,
+  "ok": true
+ },
+ {
+  "scheme": "BLS",
+  "mode": "per-record",
+  "m": 100,
+  "n": 400,
+  "total_gas": 14514287,
+  "calldata": 93060,
+  "zero_bytes": 38295,
+  "tokens": 257355,
+  "ok": true
+ },
+ {
+  "scheme": "K1",
+  "mode": "roots",
+  "m": 50,
+  "k": 12,
+  "total_gas": 1324281,
+  "calldata": 30468,
+  "zero_bytes": 7710,
+  "tokens": 98742,
+  "ok": true
+ },
+ {
+  "scheme": "K1",
+  "mode": "roots",
+  "m": 200,
+  "k": 12,
+  "total_gas": 5158113,
+  "calldata": 121668,
+  "zero_bytes": 30568,
+  "tokens": 394968,
+  "ok": true
+ },
+ {
+  "scheme": "K1",
+  "mode": "roots",
+  "m": 13,
+  "k": 288,
+  "total_gas": 4858300,
+  "calldata": 122788,
+  "zero_bytes": 2474,
+  "tokens": 483730,
+  "ok": true
+ },
+ {
+  "scheme": "K1",
+  "mode": "roots",
+  "m": 30,
+  "k": 50,
+  "total_gas": 2068550,
+  "calldata": 54788,
+  "zero_bytes": 4799,
+  "tokens": 204755,
+  "ok": true
+ },
+ {
+  "scheme": "K1",
+  "mode": "roots",
+  "m": 3,
+  "k": 1300,
+  "total_gas": 5012720,
+  "calldata": 125540,
+  "zero_bytes": 996,
+  "tokens": 499172,
+  "ok": true
+ },
+ {
+  "scheme": "R1",
+  "mode": "roots",
+  "m": 50,
+  "k": 12,
+  "total_gas": 1752696,
+  "calldata": 33732,
+  "zero_bytes": 7783,
+  "tokens": 111579,
+  "ok": true
+ },
+ {
+  "scheme": "R1",
+  "mode": "roots",
+  "m": 13,
+  "k": 288,
+  "total_gas": 4892280,
+  "calldata": 123684,
+  "zero_bytes": 2536,
+  "tokens": 487128,
+  "ok": true
+ },
+ {
+  "scheme": "BLS",
+  "mode": "roots",
+  "m": 50,
+  "k": 12,
+  "total_gas": 4123767,
+  "calldata": 40260,
+  "zero_bytes": 11040,
+  "tokens": 127920,
+  "ok": true
+ },
+ {
+  "scheme": "BLS",
+  "mode": "roots",
+  "m": 13,
+  "k": 288,
+  "total_gas": 4999277,
+  "calldata": 125476,
+  "zero_bytes": 3432,
+  "tokens": 491608,
+  "ok": true
+ },
+ {
+  "scheme": "BLS",
+  "mode": "roots",
+  "m": 100,
+  "k": 5,
+  "total_gas": 7410979,
+  "calldata": 57860,
+  "zero_bytes": 21799,
+  "tokens": 166043,
+  "ok": true
+ }
+]

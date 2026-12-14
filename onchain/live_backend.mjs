@@ -13,7 +13,7 @@ const hex = (u8) => '0x' + Buffer.from(u8).toString('hex')
 export async function makeLive({ out, plannedGas }) {
   const RPC = process.env.HOODI_RPC_URL, KEY = process.env.HOODI_PRIVATE_KEY
   if (!RPC || !KEY) { console.error('Set HOODI_RPC_URL and HOODI_PRIVATE_KEY'); process.exit(1) }
-  const provider = new JsonRpcProvider(RPC, undefined, { polling: true, pollingInterval: 3000 })
+  const provider = new JsonRpcProvider(RPC, undefined, { polling: true, pollingInterval: 200 })
   const wallet = new Wallet(KEY, provider)
   const chainId = (await provider.getNetwork()).chainId
   const expect = BigInt(process.env.EXPECT_CHAIN_ID || '560048')

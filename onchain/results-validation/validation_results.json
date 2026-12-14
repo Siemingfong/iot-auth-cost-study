@@ -1,0 +1,182 @@
+[
+ {
+  "scheme": "K1",
+  "mode": "per-record",
+  "m": 50,
+  "n_or_k": 50,
+  "ethereumjs_gas": 703721,
+  "revm_gas": 703601,
+  "calldata": 11268,
+  "model_gas": 703506
+ },
+ {
+  "scheme": "K1",
+  "mode": "per-record",
+  "m": 100,
+  "n_or_k": 100,
+  "ethereumjs_gas": 1360676,
+  "revm_gas": 1360772,
+  "calldata": 22468,
+  "model_gas": 1360579
+ },
+ {
+  "scheme": "K1",
+  "mode": "per-record",
+  "m": 30,
+  "n_or_k": 300,
+  "ethereumjs_gas": 2693277,
+  "revm_gas": 2693085,
+  "calldata": 67268,
+  "model_gas": 2692835
+ },
+ {
+  "scheme": "K1",
+  "mode": "per-record",
+  "m": 500,
+  "n_or_k": 500,
+  "ethereumjs_gas": 6616730,
+  "revm_gas": 6616694,
+  "calldata": 112068,
+  "model_gas": 6617164
+ },
+ {
+  "scheme": "R1",
+  "mode": "per-record",
+  "m": 50,
+  "n_or_k": 300,
+  "ethereumjs_gas": 4528835,
+  "revm_gas": 4528727,
+  "calldata": 72132,
+  "model_gas": 4528091
+ },
+ {
+  "scheme": "R1",
+  "mode": "per-record",
+  "m": 100,
+  "n_or_k": 500,
+  "ethereumjs_gas": 7660735,
+  "revm_gas": 7660915,
+  "calldata": 121732,
+  "model_gas": 7660795
+ },
+ {
+  "scheme": "BLS",
+  "mode": "per-record",
+  "m": 30,
+  "n_or_k": 300,
+  "ethereumjs_gas": 8922238,
+  "revm_gas": 8919718,
+  "calldata": 56900,
+  "model_gas": 8923695
+ },
+ {
+  "scheme": "BLS",
+  "mode": "per-record",
+  "m": 100,
+  "n_or_k": 400,
+  "ethereumjs_gas": 14514371,
+  "revm_gas": 14514707,
+  "calldata": 93060,
+  "model_gas": 14518822
+ },
+ {
+  "scheme": "K1",
+  "mode": "roots",
+  "m": 50,
+  "n_or_k": 12,
+  "ethereumjs_gas": 1324293,
+  "revm_gas": 1324125,
+  "calldata": 30468,
+  "model_gas": 1325501
+ },
+ {
+  "scheme": "K1",
+  "mode": "roots",
+  "m": 200,
+  "n_or_k": 12,
+  "ethereumjs_gas": 5158365,
+  "revm_gas": 5157921,
+  "calldata": 121668,
+  "model_gas": 5166729
+ },
+ {
+  "scheme": "K1",
+  "mode": "roots",
+  "m": 13,
+  "n_or_k": 288,
+  "ethereumjs_gas": 4858600,
+  "revm_gas": 4858930,
+  "calldata": 122788,
+  "model_gas": 4865300
+ },
+ {
+  "scheme": "K1",
+  "mode": "roots",
+  "m": 30,
+  "n_or_k": 50,
+  "ethereumjs_gas": 2068820,
+  "revm_gas": 2068670,
+  "calldata": 54788,
+  "model_gas": 2060954
+ },
+ {
+  "scheme": "K1",
+  "mode": "roots",
+  "m": 3,
+  "n_or_k": 1300,
+  "ethereumjs_gas": 5012810,
+  "revm_gas": 5012330,
+  "calldata": 125540,
+  "model_gas": 5024995
+ },
+ {
+  "scheme": "R1",
+  "mode": "roots",
+  "m": 50,
+  "n_or_k": 12,
+  "ethereumjs_gas": 1752636,
+  "revm_gas": 1752960,
+  "calldata": 33732,
+  "model_gas": 1753437
+ },
+ {
+  "scheme": "R1",
+  "mode": "roots",
+  "m": 13,
+  "n_or_k": 288,
+  "ethereumjs_gas": 4892370,
+  "revm_gas": 4892760,
+  "calldata": 123684,
+  "model_gas": 4900067
+ },
+ {
+  "scheme": "BLS",
+  "mode": "roots",
+  "m": 50,
+  "n_or_k": 12,
+  "ethereumjs_gas": 4123875,
+  "revm_gas": 4124055,
+  "calldata": 40260,
+  "model_gas": 4120925
+ },
+ {
+  "scheme": "BLS",
+  "mode": "roots",
+  "m": 13,
+  "n_or_k": 288,
+  "ethereumjs_gas": 4999049,
+  "revm_gas": 4999589,
+  "calldata": 125476,
+  "model_gas": 5035624
+ },
+ {
+  "scheme": "BLS",
+  "mode": "roots",
+  "m": 100,
+  "n_or_k": 5,
+  "ethereumjs_gas": 7410763,
+  "revm_gas": 7410823,
+  "calldata": 57860,
+  "model_gas": 7366096
+ }
+]

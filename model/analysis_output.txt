@@ -1,0 +1,46 @@
+== Scenario analysis (current standards; cameras; 1 gwei, 3,000 USD/ETH) ==
+devices rec/h  latency | best design      gas/rec  txs per tx         bind | K1 per-rec  saving | USD/device/yr
+     10    12    5 min | K1 per-record      17785    1 n=10,m=10         - |      17785    0.0% |       5608.59
+     10    12      1 h | K1 roots            2510    1 10x k=12          - |       9128   72.5% |        791.49
+     10    12     24 h | K1 roots            1303    1 10x k=288         - |       8439   84.6% |        410.81
+     10     1    5 min | K1 roots           58688    1 1x k=1            - |      59574    1.5% |       1542.33
+     10     1      1 h | K1 per-record      17785    1 n=10,m=10         - |      17785    0.0% |        467.38
+     10     1     24 h | K1 roots            1801    1 10x k=24          - |       8735   79.4% |         47.33
+    100    12    5 min | K1 per-record      13606    1 n=100,m=100       - |      13606    0.0% |       4290.72
+    100    12      1 h | K1 roots            2172    1 100x k=12         - |       8865   75.5% |        684.83
+    100    12     24 h | K1 roots            1353    8 13x k=288      size |       8439   84.0% |        426.69
+    100     1    5 min | K1 per-record      18946    1 n=8,m=8           - |      18946    0.0% |        497.89
+    100     1      1 h | K1 per-record      13606    1 n=100,m=100       - |      13606    0.0% |        357.56
+    100     1     24 h | K1 roots            1632    1 100x k=24         - |       8638   81.1% |         42.88
+   1000    12    5 min | K1 per-record      13234    2 n=500,m=500    size |      13234    0.0% |       4173.58
+   1000    12      1 h | K1 roots            2153    5 200x k=12      size |       8834   75.6% |        678.91
+   1000    12     24 h | K1 roots            1302   77 13x k=288      size |       8446   84.6% |        410.69
+   1000     1    5 min | K1 per-record      13701    1 n=83,m=83         - |      13701    0.0% |        360.06
+   1000     1      1 h | K1 per-record      13234    2 n=500,m=500    size |      13234    0.0% |        347.80
+   1000     1     24 h | K1 roots            1628    8 125x k=24      size |       8633   81.1% |         42.78
+   5000    12    5 min | K1 per-record      13236    9 n=556,m=556    size |      13236    0.0% |       4173.96
+   5000    12      1 h | K1 roots            2159   24 209x k=12      size |       8832   75.6% |        680.82
+   5000    12     24 h | K1 roots            1302  385 13x k=288      size |       8446   84.6% |        410.69
+   5000     1    5 min | K1 per-record      13253    1 n=417,m=417       - |      13253    0.0% |        348.28
+   5000     1      1 h | K1 per-record      13236    9 n=556,m=556    size |      13236    0.0% |        347.83
+   5000     1     24 h | K1 roots            1638   39 129x k=24      size |       8634   81.0% |         43.04
+
+== What-if analysis of standard parameters (1,000 cameras, 12 records/h) ==
+-- latency 5 min
+   current standards                    best K1 per-record      13234 gas/rec     2 txs (n=500,m=500, bind size) | K1 per-record  13234 (2 txs, bind size)
+   calldata floor +50% (15 gas/token)   best K1 per-record      13234 gas/rec     2 txs (n=500,m=500, bind size) | K1 per-record  13234 (2 txs, bind size)
+   gas cap halved (2^23)                best K1 per-record      13234 gas/rec     2 txs (n=500,m=500, bind size) | K1 per-record  13234 (2 txs, bind size)
+   relay size limit 1 MB                best K1 per-record      13188 gas/rec     1 txs (n=1000,m=1000, bind -) | K1 per-record  13188 (1 txs, bind -)
+   relay size limit 64 KB               best K1 per-record      13327 gas/rec     4 txs (n=250,m=250, bind size) | K1 per-record  13327 (4 txs, bind size)
+-- latency 1 h
+   current standards                    best K1 roots            2153 gas/rec     5 txs (200x k=12, bind size) | K1 per-record   8834 (21 txs, bind size)
+   calldata floor +50% (15 gas/token)   best K1 roots            2482 gas/rec     5 txs (200x k=12, bind size) | K1 per-record  10264 (21 txs, bind size)
+   gas cap halved (2^23)                best K1 roots            2153 gas/rec     5 txs (200x k=12, bind size) | K1 per-record   8834 (21 txs, bind size)
+   relay size limit 1 MB                best K1 roots            2142 gas/rec     2 txs (500x k=12, bind gas) | K1 per-record   8772 (7 txs, bind gas)
+   relay size limit 64 KB               best K1 roots            2172 gas/rec    10 txs (100x k=12, bind size) | K1 per-record   8915 (42 txs, bind size)
+-- latency 24 h
+   current standards                    best K1 roots            1302 gas/rec    77 txs (13x k=288, bind size) | K1 per-record   8446 (494 txs, bind size)
+   calldata floor +50% (15 gas/token)   best K1 roots            1951 gas/rec    77 txs (13x k=288, bind size) | K1 per-record  10253 (494 txs, bind size)
+   gas cap halved (2^23)                best K1 roots            1302 gas/rec    77 txs (13x k=288, bind size) | K1 per-record   8446 (494 txs, bind size)
+   relay size limit 1 MB                best K1 roots            1313 gas/rec    23 txs (44x k=288, bind gas) | K1 per-record   8381 (144 txs, bind gas)
+   relay size limit 64 KB               best K1 roots            1310 gas/rec   167 txs (6x k=288, bind size) | K1 per-record   8537 (990 txs, bind size)
